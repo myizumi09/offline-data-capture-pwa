@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Data Capture PWA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Offline Data Capture App</h1>
+  <form id="data-form">
+    <input type="text" id="name" placeholder="Name" required />
+    <textarea id="notes" placeholder="Notes"></textarea>
+    <button type="submit">Save Locally</button>
+  </form>
+  <button id="sync-btn">Sync Now</button>
+  <ul id="entries"></ul>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js");
+    }
+  </script>
+</body>
+</html>
